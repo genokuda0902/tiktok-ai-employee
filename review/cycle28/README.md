@@ -1,0 +1,1 @@
+Review only. Proportional bars for two fictional comparisons; local tests 2 passed. Local MP4 1080x1920 H264/AAC, decode passed. Existing narration retained; semantic sync and reference original not verified. No publication. Main renderer not integrated.
