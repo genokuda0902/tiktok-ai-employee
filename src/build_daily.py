@@ -28,11 +28,11 @@ def make(slot,item):
     lst=TMP/f"list{slot}.txt"; lst.write_text("\n".join(f"file '{x.resolve()}'" for x in clips),encoding="utf-8")
     out=OUT/f"ai_jitan_lab_{slot}.mp4"
     subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(lst),"-c","copy","-movflags","+faststart",str(out)],check=True)
-    meta={**item,"filename":out.name,"account":"AI時短ラボ","manual_step":"TikTokへ投稿"}
+    meta={**item,"filename":out.name,"account":"AI時短ラボ","manual_step":"社員承認まで投稿禁止","posting_allowed":False,"human_approval_required":True}
     (OUT/f"ai_jitan_lab_{slot}_post.json").write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding="utf-8")
     return out
 q=json.loads((ROOT/"content/ai_jitan_lab/queue.json").read_text(encoding="utf-8"))
 for i,item in enumerate(q["items"],1): make(i,item)
-report={"score":90,"issues":[],"checks":["1080x1920","duration 20-45s","metadata present","no word-level subtitle splitting"]}
+report={"score":None,"issues":["Japanese narration missing: renderer explicitly uses -an","Human quality review pending"],"status":"PUBLICATION_NOT_APPROVED","posting_allowed":False,"human_approval_required":True,"checks":[]}
 (OUT/"qa_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
-print("Generated 2 production videos")
+print("Generated review-only videos; publication blocked")
