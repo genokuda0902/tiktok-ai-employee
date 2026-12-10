@@ -10,7 +10,7 @@ permissions:
 jobs:
   japanese-voice-review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,4 +43,4 @@ jobs:
             _cycle819_ci/tts_qa819.json
             _cycle819_ci/NOT_FOR_PUBLICATION.txt
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
