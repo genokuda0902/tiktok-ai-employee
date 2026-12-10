@@ -1,0 +1,14 @@
+name: cycle266 media gate
+on:
+  pull_request:
+    paths:
+      - 'quality/cycle266/**'
+      - '.github/workflows/cycle266-media-gate.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 quality/cycle266/media_gate.py --test
