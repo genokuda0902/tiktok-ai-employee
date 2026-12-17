@@ -21,7 +21,7 @@ def wav_duration(path):
     with wave.open(str(path),'rb') as f:
         return f.getnframes()/f.getframerate()
 def atempo_chain(speed):
-    if speed<1:raise ValueError('invalid speed')
+    if not 1 <= speed <= 1.25:raise ValueError('speech speed outside review limit; shorten script or extend scene')
     parts=[]
     while speed>2:
         parts.append('atempo=2.0');speed/=2
