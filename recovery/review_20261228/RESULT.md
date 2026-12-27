@@ -1,0 +1,1 @@
+Review only. Local run: 14,099,078 -> 2,486,252 bytes; 1080x1920, 495 frames, 16.5 seconds, full decode passed. No audio in input or output. Not production integration or publication approval. Reference original unavailable. No media committed. CI not requested until zero-cost allowance verified.
